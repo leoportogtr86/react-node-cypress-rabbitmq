@@ -25,7 +25,7 @@ function App() {
           />
           <input
               type="text"
-              placeholder="URL do Teste"
+              placeholder="Spec local: cypress/e2e/exemplo.cy.js"
               value={testUrl}
               onChange={(e) => setTestUrl(e.target.value)}
           />
