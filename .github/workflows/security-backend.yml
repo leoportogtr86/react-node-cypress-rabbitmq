@@ -1,0 +1,29 @@
+name: Testes locais do worker
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /backend/package.json
+            /backend/package-lock.json
+            /backend/index.js
+            /backend/worker.js
+            /backend/job.js
+            /backend/security.test.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+        working-directory: backend
+      - run: npm test
+        working-directory: backend
